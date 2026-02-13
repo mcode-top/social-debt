@@ -1,0 +1,10 @@
+node_modules
+dist
+.pnpm-store
+.idea
+.vscode
+.DS_Store
+coverage
+apps/server/.env
+apps/web/.env
+

@@ -1,0 +1,76 @@
+body {
+  background: linear-gradient(180deg, #f3f6ff 0%, #f7fbff 100%);
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+.mobile-shell {
+  max-width: 520px;
+  margin: 0 auto;
+  box-shadow: 0 0 36px rgba(15, 23, 42, 0.08);
+}
+
+.surface-card {
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
+.avatar-fallback {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #dfe7ff;
+  color: #3b4dcc;
+  font-weight: 700;
+}
+
+.status-chip {
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+.status-pending {
+  color: #9a6700;
+  background: #fff2cc;
+}
+
+.status-confirmed {
+  color: #0f766e;
+  background: #ccfbf1;
+}
+
+.status-rejected {
+  color: #b42318;
+  background: #fee4e2;
+}
+
+.amount-positive {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.amount-negative {
+  color: #b42318;
+  font-weight: 700;
+}
+
+.bottom-tabs .q-tab {
+  min-height: 58px;
+  color: #667085;
+}
+
+.bottom-tabs .q-tab .q-icon,
+.bottom-tabs .q-tab .q-tab__label {
+  color: inherit;
+}
+
+.bottom-tabs .q-tab--active {
+  color: #5b6cff;
+}

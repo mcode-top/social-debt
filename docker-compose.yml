@@ -1,0 +1,72 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: social_debt
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d social_debt"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  server:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: social_debt
+      DB_SYNCHRONIZE: "true"
+      JWT_SECRET: change-me
+      JWT_EXPIRES_IN: 7d
+      CORS_ORIGIN: http://localhost:5173
+    depends_on:
+      - postgres
+    ports:
+      - "3000:3000"
+    command: >
+      sh -c "
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm -r --filter @social-debt/server build &&
+      pnpm --filter @social-debt/server start
+      "
+
+  web:
+    image: node:22-alpine
+    restart: unless-stopped
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    environment:
+      VITE_API_BASE_URL: http://localhost:3000/api/v1
+    depends_on:
+      - server
+    ports:
+      - "5173:5173"
+    command: >
+      sh -c "
+      corepack enable &&
+      pnpm install --frozen-lockfile &&
+      pnpm --filter @social-debt/web dev
+      "
+
+volumes:
+  postgres_data:
